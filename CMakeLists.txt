@@ -18,6 +18,7 @@ FetchContent_Declare(stormlib
 FetchContent_MakeAvailable(stormlib)
 
 add_executable(mpq src/main.cpp)
+set_target_properties(mpq PROPERTIES OUTPUT_NAME MPQEditor-cli)
 target_compile_features(mpq PRIVATE cxx_std_17)
 target_compile_definitions(mpq PRIVATE UNICODE _UNICODE NOMINMAX APP_VERSION="${PROJECT_VERSION}")
 target_link_libraries(mpq PRIVATE storm)

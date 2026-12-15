@@ -11,14 +11,14 @@ namespace fs = std::filesystem;
 
 namespace {
 constexpr char help[] = R"(MPQEditor-cli - Windows MPQ archive tool
-  mpq list ARCHIVE [MASK]
-  mpq extract ARCHIVE MEMBER OUTPUT
-  mpq create ARCHIVE
-  mpq add ARCHIVE MEMBER INPUT
-  mpq replace ARCHIVE MEMBER INPUT
-  mpq rename ARCHIVE MEMBER NEW_MEMBER
-  mpq remove ARCHIVE MEMBER
-  mpq --version
+  MPQEditor-cli.exe list ARCHIVE [MASK]
+  MPQEditor-cli.exe extract ARCHIVE MEMBER OUTPUT
+  MPQEditor-cli.exe create ARCHIVE
+  MPQEditor-cli.exe add ARCHIVE MEMBER INPUT
+  MPQEditor-cli.exe replace ARCHIVE MEMBER INPUT
+  MPQEditor-cli.exe rename ARCHIVE MEMBER NEW_MEMBER
+  MPQEditor-cli.exe remove ARCHIVE MEMBER
+  MPQEditor-cli.exe --version
 
 MEMBER is the internal MPQ path. Use a quoted mask such as "*.dbc".
 Create and extract never overwrite files. Edits replace the archive on success.
@@ -184,6 +184,6 @@ try
 }
 catch (const std::exception& e)
 {
-    std::cerr << "mpq: " << e.what() << '\n';
+    std::cerr << "MPQEditor-cli: " << e.what() << '\n';
     return 1;
 }

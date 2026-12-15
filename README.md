@@ -6,19 +6,19 @@ This is an independent project. No game files are included.
 
 ## 使用
 
-在 PowerShell 进入带有 `mpq.exe` 的目录。以下示例使用临时创建的测试包，所有操作均可离线执行。
+在 PowerShell 进入带有 `MPQEditor-cli.exe` 的目录。以下示例使用临时创建的测试包，所有操作均可离线执行。
 
 ```powershell
-.\mpq.exe --version
+.\MPQEditor-cli.exe --version
 Set-Content -LiteralPath input.txt -Value 'hello'
-.\mpq.exe create demo.mpq
-.\mpq.exe add demo.mpq 'demo/hello.txt' input.txt
-.\mpq.exe list demo.mpq '*.txt'
-.\mpq.exe extract demo.mpq 'demo/hello.txt' result.txt
+.\MPQEditor-cli.exe create demo.mpq
+.\MPQEditor-cli.exe add demo.mpq 'demo/hello.txt' input.txt
+.\MPQEditor-cli.exe list demo.mpq '*.txt'
+.\MPQEditor-cli.exe extract demo.mpq 'demo/hello.txt' result.txt
 Set-Content -LiteralPath input.txt -Value 'updated'
-.\mpq.exe replace demo.mpq 'demo/hello.txt' input.txt
-.\mpq.exe rename demo.mpq 'demo/hello.txt' 'demo/new.txt'
-.\mpq.exe remove demo.mpq 'demo/new.txt'
+.\MPQEditor-cli.exe replace demo.mpq 'demo/hello.txt' input.txt
+.\MPQEditor-cli.exe rename demo.mpq 'demo/hello.txt' 'demo/new.txt'
+.\MPQEditor-cli.exe remove demo.mpq 'demo/new.txt'
 ```
 
 | 命令 | 用途 |
@@ -52,7 +52,7 @@ cmake -S . -B build -A x64
 cmake --build build --config Release --parallel
 ctest --test-dir build -C Release --output-on-failure
 cmake --install build --config Release --prefix dist
-.\dist\mpq.exe --help
+.\dist\MPQEditor-cli.exe --help
 ```
 
 For an existing StormLib checkout, add
